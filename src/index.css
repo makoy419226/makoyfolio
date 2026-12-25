@@ -63,7 +63,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 221 83% 53%;
+    --primary: 225 73% 58%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 214 32% 91%;
@@ -72,7 +72,7 @@
     --muted: 210 40% 96%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 199 89% 48%;
+    --accent: 217 90% 58%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -80,7 +80,7 @@
 
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 221 83% 53%;
+    --ring: 225 73% 58%;
 
     --radius: 1.25rem;
 
@@ -88,15 +88,15 @@
     --surface-dim: 210 40% 96%;
     --surface-container: 210 40% 96%;
     --surface-container-high: 214 32% 91%;
-    --primary-container: 214 95% 93%;
-    --on-primary-container: 224 76% 33%;
+    --primary-container: 225 82% 94%;
+    --on-primary-container: 225 72% 32%;
     --tertiary: 173 58% 39%;
     --tertiary-container: 166 76% 97%;
-    --aqua: 199 89% 48%;
-    --sky: 199 95% 88%;
+    --aqua: 217 90% 58%;
+    --sky: 218 92% 88%;
 
     /* Legacy utility aliases — now vivid. */
-    --google-blue: 221 83% 53%;
+    --google-blue: 225 73% 58%;
     --google-red: 0 84% 60%;
     --google-yellow: 38 92% 50%;
     --google-green: 142 71% 45%;
@@ -108,21 +108,21 @@
     --neutral-600: 215 16% 47%;
     --neutral-900: 222 47% 11%;
 
-    --shadow-sm: 0 1px 2px hsl(221 83% 53% / 0.06), 0 1px 3px 1px hsl(221 83% 53% / 0.04);
-    --shadow-md: 0 2px 6px 2px hsl(221 83% 53% / 0.06), 0 1px 2px hsl(221 83% 53% / 0.08);
-    --shadow-lg: 0 8px 22px 4px hsl(221 83% 53% / 0.08), 0 3px 8px hsl(221 83% 53% / 0.06);
-    --shadow-xl: 0 18px 40px 8px hsl(221 83% 53% / 0.10), 0 6px 14px hsl(221 83% 53% / 0.06);
+    --shadow-sm: 0 1px 2px hsl(225 73% 58% / 0.06), 0 1px 3px 1px hsl(225 73% 58% / 0.04);
+    --shadow-md: 0 2px 6px 2px hsl(225 73% 58% / 0.06), 0 1px 2px hsl(225 73% 58% / 0.08);
+    --shadow-lg: 0 8px 22px 4px hsl(225 73% 58% / 0.08), 0 3px 8px hsl(225 73% 58% / 0.06);
+    --shadow-xl: 0 18px 40px 8px hsl(225 73% 58% / 0.10), 0 6px 14px hsl(225 73% 58% / 0.06);
 
-    --gradient-accent: linear-gradient(135deg, hsl(221 83% 53%) 0%, hsl(199 89% 48%) 52%, hsl(173 58% 39%) 100%);
-    --gradient-text: linear-gradient(110deg, hsl(222 47% 11%) 0%, hsl(221 83% 53%) 48%, hsl(199 89% 48%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(225 73% 58%) 0%, hsl(217 90% 58%) 52%, hsl(225 82% 48%) 100%);
+    --gradient-text: linear-gradient(110deg, hsl(222 47% 11%) 0%, hsl(225 73% 58%) 48%, hsl(217 90% 58%) 100%);
     --gradient-page: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(214 100% 98%) 48%, hsl(210 40% 96%) 100%);
 
-    --motion-standard: cubic-bezier(0.2, 0, 0, 1);
-    --motion-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --motion-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --motion-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
     --motion-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
-    --duration-short: 160ms;
-    --duration-medium: 260ms;
-    --duration-long: 420ms;
+    --duration-short: 180ms;
+    --duration-medium: 320ms;
+    --duration-long: 520ms;
   }
 
   * {
@@ -210,7 +210,7 @@
     height: 38rem;
     left: -10rem;
     top: -12rem;
-    background: radial-gradient(circle at 35% 35%, hsl(221 83% 62% / 0.95) 0%, hsl(221 83% 53% / 0.55) 42%, hsl(221 83% 53% / 0) 70%);
+    background: radial-gradient(circle at 35% 35%, hsl(225 73% 66% / 0.95) 0%, hsl(225 73% 58% / 0.55) 42%, hsl(225 73% 58% / 0) 70%);
     opacity: 0.42;
     animation: lively-float 22s ease-in-out infinite;
   }
@@ -220,7 +220,7 @@
     height: 32rem;
     right: -8rem;
     top: 4rem;
-    background: radial-gradient(circle at 35% 35%, hsl(199 89% 52% / 0.90) 0%, hsl(199 89% 48% / 0.42) 45%, transparent 70%);
+    background: radial-gradient(circle at 35% 35%, hsl(217 90% 62% / 0.90) 0%, hsl(217 90% 58% / 0.42) 45%, transparent 70%);
     opacity: 0.38;
     animation: lively-float 26s ease-in-out infinite reverse;
     animation-delay: -4s;
@@ -379,6 +379,7 @@
 
   /* Material app bar and navigation state layers */
   .material-app-bar {
+    position: relative;
     border: 1px solid hsl(var(--border) / 0.68);
     border-radius: 1.75rem;
     background: hsl(var(--surface) / 0.94);
@@ -392,6 +393,74 @@
       background-color 260ms var(--motion-standard),
       box-shadow 260ms var(--motion-standard),
       border-color 260ms var(--motion-standard);
+  }
+
+  .material-sidebar {
+    max-width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-link-label {
+      position: absolute;
+      left: calc(100% + 0.55rem);
+      z-index: 20;
+      display: none;
+      white-space: nowrap;
+      border: 1px solid hsl(var(--border) / 0.75);
+      border-radius: 0.65rem;
+      background: hsl(var(--surface) / 0.98);
+      padding: 0.35rem 0.55rem;
+      color: hsl(var(--foreground));
+      font-size: 0.68rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+    }
+
+    .material-sidebar .material-nav-link:hover .sidebar-link-label,
+    .material-sidebar .material-nav-link:focus-visible .sidebar-link-label {
+      display: block;
+    }
+
+    .material-sidebar {
+      height: auto;
+      max-height: calc(100svh - 3rem);
+      flex-direction: column;
+      gap: 0.5rem;
+      border-radius: 1.25rem;
+      padding: 0.45rem;
+      background: hsl(var(--surface) / 0.72);
+      box-shadow: 0 8px 24px hsl(225 73% 58% / 0.06);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      border-color: hsl(var(--border) / 0.52);
+    }
+
+    .material-sidebar .material-brand {
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .material-sidebar .material-nav-scroll {
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+    }
+
+    .material-sidebar .material-nav-link {
+      min-height: 2.85rem;
+      border-radius: 1rem;
+    }
+
+    .material-sidebar .material-nav-link--active {
+      border-radius: 1.25rem;
+    }
+
+    .material-sidebar .material-brand {
+      width: 100%;
+    }
   }
 
   .material-app-bar--resting {
@@ -428,6 +497,24 @@
   @media (max-width: 1023px) {
     .material-app-bar--scrolled {
       border-radius: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .material-sidebar.material-app-bar--scrolled {
+      max-width: 100%;
+      border-radius: 1.25rem;
+      padding: 0.45rem;
+      gap: 0.5rem;
+    }
+
+    .material-sidebar.material-app-bar--scrolled .material-nav-link,
+    .material-sidebar.material-app-bar--scrolled .material-tonal-button {
+      min-height: 2.85rem;
+    }
+
+    .material-sidebar.material-app-bar--scrolled .material-nav-link {
+      padding-inline: 0.25rem;
     }
   }
 
@@ -607,7 +694,7 @@
   }
 
   .material-filled-button:hover {
-    background: hsl(221 83% 44%);
+    background: hsl(225 73% 50%);
     box-shadow: var(--shadow-md);
   }
 
@@ -1025,10 +1112,10 @@
   /* Life-color per-pill accents */
   .skills-pill:nth-child(4n+1):hover,
   .skills-pill:nth-child(4n+1):focus-visible {
-    border-color: hsl(221 83% 53% / 0.45);
-    color: hsl(221 83% 53%);
-    background: hsl(221 83% 53% / 0.10);
-    box-shadow: 0 5px 16px hsl(221 83% 53% / 0.16);
+    border-color: hsl(225 73% 58% / 0.45);
+    color: hsl(225 73% 58%);
+    background: hsl(225 73% 58% / 0.10);
+    box-shadow: 0 5px 16px hsl(225 73% 58% / 0.16);
   }
 
   .skills-pill:nth-child(4n+2):hover,
@@ -1896,7 +1983,7 @@
      are animated so reveals stay compositor-friendly. */
   .motion-reveal {
     opacity: 0;
-    transform: translate3d(0, 1.25rem, 0);
+    transform: translate3d(0, 1rem, 0);
     transition-property: opacity, transform;
     transition-timing-function: var(--motion-emphasized);
   }
@@ -1910,15 +1997,15 @@
   }
 
   .motion-reveal[data-reveal="left"] {
-    transform: translate3d(-1.25rem, 0, 0);
+    transform: translate3d(-1rem, 0, 0);
   }
 
   .motion-reveal[data-reveal="right"] {
-    transform: translate3d(1.25rem, 0, 0);
+    transform: translate3d(1rem, 0, 0);
   }
 
   .motion-reveal[data-reveal="lift"] {
-    transform: translate3d(0, 0.75rem, 0) scale(0.99);
+    transform: translate3d(0, 0.6rem, 0) scale(0.992);
   }
 
   .motion-reveal[data-visible="true"],
@@ -2380,8 +2467,8 @@
 
   @keyframes material-container-in {
     from {
-      opacity: 0.62;
-      transform: scale(0.9);
+      opacity: 0.72;
+      transform: scale(0.96);
     }
     to {
       opacity: 1;

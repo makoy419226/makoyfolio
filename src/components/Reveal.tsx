@@ -21,7 +21,7 @@ const Reveal = ({
   className,
   amount = 0.12,
   once = true,
-  duration = 0.44,
+  duration = 0.56,
 }: Props) => {
   const ref = useRef<HTMLDivElement>(null);
   const { reducedMotion, lowPower } = usePerformanceMode();

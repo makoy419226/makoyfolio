@@ -1,15 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import {
+  Briefcase,
+  FolderKanban,
+  GraduationCap,
+  Home,
+  Mail,
+  UserRound,
+  Wrench,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "#top", icon: Home },
+  { label: "About", href: "#about", icon: UserRound },
+  { label: "Skills", href: "#skills", icon: Wrench },
+  { label: "Experience", href: "#experience", icon: Briefcase },
+  { label: "Projects", href: "#projects", icon: FolderKanban },
+  { label: "Education", href: "#education", icon: GraduationCap },
+  { label: "Contact", href: "#contact", icon: Mail },
 ];
 
 const Navbar = () => {
@@ -51,7 +60,12 @@ const Navbar = () => {
       if (!container || !activeLink) return;
 
       if (window.innerWidth >= 1024) {
-        container.scrollTo({ left: 0, behavior: "auto" });
+        const activeTop = activeLinkRect.top - containerRect.top + container.scrollTop;
+        const safeTop = Math.max(
+          0,
+          Math.min(container.scrollHeight - container.clientHeight, activeTop - (container.clientHeight - activeLinkRect.height) / 2)
+        );
+        container.scrollTo({ top: safeTop, behavior: "auto" });
         return;
       }
 
@@ -135,49 +149,38 @@ const Navbar = () => {
 
   return (
     <motion.header
-      initial={reduceMotion ? false : { y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.38, ease: [0.2, 0, 0, 1] }}
-      className="fixed left-0 right-0 top-0 z-50 px-3 pt-3 sm:px-5"
+      initial={reduceMotion ? false : { x: -40, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 lg:inset-y-0 lg:left-3 lg:right-auto lg:flex lg:w-[4.25rem] lg:items-center lg:px-0 lg:py-3"
     >
       <nav
         aria-label="Primary navigation"
         className={cn(
-          "material-app-bar mx-auto flex max-w-7xl flex-nowrap items-center gap-2 px-3 py-2 transition-all duration-300 sm:px-4",
+          "material-app-bar material-sidebar mx-auto flex flex-nowrap items-center gap-2 px-3 py-2 transition-all duration-300",
           scrolled
             ? "material-app-bar--raised material-app-bar--scrolled"
             : "material-app-bar--resting"
         )}
       >
-        <a
-          href="#top"
-          onClick={() => holdActive("#top")}
-          className="material-brand hidden min-h-12 items-center rounded-2xl px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:flex"
-          aria-label="Mark Angelou Egam Idusma — home"
-        >
-          <span className="block">
-            <span className="block whitespace-nowrap font-display text-sm font-bold leading-tight">Mark Angelou Egam Idusma</span>
-            <span className="block text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">Computer Engineer</span>
-          </span>
-        </a>
-
         <div ref={navScrollRef} className="material-nav-scroll min-w-0 flex-1">
-          <ul className="flex w-max min-w-full items-center justify-center gap-2 lg:gap-1">
+          <ul className="flex w-max min-w-full items-center justify-center gap-2 lg:w-full lg:flex-col lg:gap-1">
             {links.map((l) => {
               const isActive = active === l.href;
               return (
-                <li key={l.href} className="relative">
+                <li key={l.href} className="relative lg:w-full">
                   <a
                     ref={isActive ? activeLinkRef : undefined}
                     href={l.href}
                     onClick={() => holdActive(l.href)}
                     className={cn(
-                      "material-nav-link relative inline-flex min-h-12 items-center whitespace-nowrap rounded-full px-3 text-sm font-medium",
+                      "material-nav-link relative inline-flex min-h-12 items-center whitespace-nowrap rounded-2xl px-3 text-sm font-medium lg:w-full lg:justify-center lg:px-1 lg:py-2",
                       isActive ? "material-nav-link--active" : "text-muted-foreground"
                     )}
                     aria-current={isActive ? "location" : undefined}
                   >
-                    {l.label}
+                    <l.icon className="h-4 w-4" aria-hidden />
+                    <span className="sidebar-link-label">{l.label}</span>
                   </a>
                 </li>
               );
@@ -185,15 +188,6 @@ const Navbar = () => {
           </ul>
         </div>
 
-        <div className="hidden items-center gap-1 lg:flex">
-          <a
-            href="#cv"
-            onClick={() => holdActive("#education")}
-            className="material-tonal-button inline-flex min-h-12 items-center rounded-full px-5 text-sm font-semibold"
-          >
-            View CV
-          </a>
-        </div>
       </nav>
     </motion.header>
   );

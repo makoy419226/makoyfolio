@@ -1,8 +1,9 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Github, Globe, Mic, Star } from "lucide-react";
-import FeaturedProject from "./FeaturedProject";
+import { ExternalLink, Github, Globe, Mic, ReceiptText, Star } from "lucide-react";
+import CscProjects from "./CscProjects";
 import ConcordProject from "./ConcordProject";
+import FeaturedProject from "./FeaturedProject";
 import ImmersiveCard from "./ImmersiveCard";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
@@ -12,6 +13,17 @@ import samaCebuLogo from "@/assets/sama-cebu-logo.webp";
 import ImmersiveSection from "./ImmersiveSection";
 
 const otherProjects = [
+  {
+    title: "Typing Center Billing",
+    description:
+      "A full-stack daily sales and billing application for a UAE typing center. It helps the company record bills, manage clients and services, track workers and branches, monitor sales, follow due customers, and export PDF/Excel reports.",
+    tech: ["React", "TypeScript", "Express", "PostgreSQL", "Drizzle ORM"],
+    url: "https://github.com/mclasstourism/typing-center-billing",
+    github: true,
+    icon: <ReceiptText className="w-6 h-6" />,
+    iconClass: "bg-google-blue/20 text-google-blue",
+    stars: 0,
+  },
   {
     title: "SAMA-CEBU Translator",
     description:
@@ -55,20 +67,32 @@ const Projects = () => {
       <div className="max-w-6xl mx-auto space-y-12">
         <SectionHeading
           eyebrow="04 · Projects"
-          title="Selected work, shipped and live."
-          description="Business operations, project coordination, language tools, and corporate web projects."
+          title="Business systems built around real workflows."
+          description="Survey reporting, partner registrations, project management, and daily billing—each designed to make a specific operational process easier to manage."
         />
 
         <Reveal variant="up">
           <div className="flex items-center gap-2 mb-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">Featured</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">CSC Systems</span>
             <span className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent" />
           </div>
-          <FeaturedProject />
+          <CscProjects />
         </Reveal>
 
         <Reveal variant="up" delay={0.08}>
+          <div className="flex items-center gap-2 mb-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">Concord ERP</span>
+            <span className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent" />
+          </div>
           <ConcordProject />
+        </Reveal>
+
+        <Reveal variant="up" delay={0.08}>
+          <div className="flex items-center gap-2 mb-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">Liquid Washes</span>
+            <span className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent" />
+          </div>
+          <FeaturedProject />
         </Reveal>
 
         <div className="space-y-5">

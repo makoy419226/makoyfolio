@@ -19,8 +19,8 @@ const Contact = () => {
     <div className="max-w-6xl mx-auto space-y-12">
       <SectionHeading
         eyebrow="06 · Contact"
-        title="Currently employed, open to opportunities."
-        description="Open to discussing suitable web development, business systems, and IT coordination opportunities in the UAE."
+        title="If you have an idea, we can build it."
+        description="Currently employed and open to suitable roles and scoped projects in the UAE—especially business applications, workflow improvement, web development, and IT coordination."
       />
 
       <Reveal variant="scale">
@@ -33,10 +33,10 @@ const Contact = () => {
           <div className="relative grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">
             <div>
               <h3 className="font-display text-2xl md:text-3xl font-semibold leading-tight text-balance">
-                Need a web developer for your next project? <span className="text-gradient">Say hello.</span>
+                Have a business idea or an operational problem? <span className="text-gradient">Let&apos;s build the solution.</span>
               </h3>
               <p className="mobile-justify-text text-muted-foreground mt-4 max-w-md text-left">
-                Currently employed and open to discussing suitable opportunities in the UAE.
+                Share the idea, workflow, or challenge you have in mind. We can discuss the practical scope and build a solution that fits your business.
               </p>
               <Button asChild size="lg" className="premium-button contact-whatsapp-button mt-6 rounded-full border-0 ring-glow hover:brightness-110">
                 <a href="https://wa.me/971509317400" target="_blank" rel="noopener noreferrer">

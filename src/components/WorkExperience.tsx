@@ -6,13 +6,16 @@ import ImmersiveSection from "./ImmersiveSection";
 const roles = [
   {
     period: "September 14, 2026 - Present",
-    title: "IT Coordinator / Web System Developer",
+    title: "IT Coordinator / Full-Stack Web Developer",
     company: "Concord Stars Contracting LLC",
     location: "Dubai, UAE",
     responsibilities: [
-      "Coordinate with the IT team on network troubleshooting, software installations, and software issues.",
-      "Developed a web-based project management system for the DS415 project.",
-      "Integrated project department tracking, document control, notifications, and task management.",
+      "Coordinate network troubleshooting, software installations, access issues, and IT support with the internal team.",
+      "Developed three internal systems for Concord Stars: CSC Feed for survey reports, CSC Accounting for partner registrations, and ConcordERP for project and department operations.",
+      "Built ConcordERP as a full-stack operations platform for contracting workflows, department workspaces, and shared project records.",
+      "Implemented role-based access, employee and team administration, notifications, and operational task coordination.",
+      "Built and maintained NOC, Traffic, Technical checklist, Document Control log, and Planning third-party workspace capabilities.",
+      "Support database backup, account transfer, local deployment, and ongoing application maintenance.",
     ],
   },
   {

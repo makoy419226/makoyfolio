@@ -23,12 +23,12 @@ const SmoothScroll = () => {
 
       lenis = new Lenis({
         autoRaf: true,
-        lerp: 0.2,
+        lerp: 0.16,
         smoothWheel: true,
         syncTouch: false,
         wheelMultiplier: 1,
         anchors: {
-          duration: 0.5,
+          duration: 0.65,
           easing: scrollEasing,
           lock: false,
         },

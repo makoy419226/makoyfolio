@@ -8,9 +8,6 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import SmoothScroll from "@/components/SmoothScroll";
-import EngineeringBackground from "@/components/EngineeringBackground";
-import CircuitBackground from "@/components/CircuitBackground";
-import LivelyBackground from "@/components/LivelyBackground";
 import { PerformanceMode } from "@/hooks/use-performance-mode";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 
@@ -22,11 +19,8 @@ const Index = () => {
       </a>
       <PerformanceMode />
       <SmoothScroll />
-      <LivelyBackground />
-      <EngineeringBackground />
-      <CircuitBackground />
       <WhatsAppWidget />
-      <div className="relative z-10">
+      <div className="relative z-10 lg:pl-[4.25rem]">
         <Navbar />
         <main id="main-content">
           <Hero />
