@@ -20,7 +20,7 @@ const Index = () => {
       <PerformanceMode />
       <SmoothScroll />
       <WhatsAppWidget />
-      <div className="relative z-10 lg:pl-[4.25rem]">
+      <div className="relative z-10 pl-[3.75rem] lg:pl-[4.25rem]">
         <Navbar />
         <main id="main-content">
           <Hero />

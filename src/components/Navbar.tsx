@@ -59,30 +59,14 @@ const Navbar = () => {
       const activeLink = activeLinkRef.current;
       if (!container || !activeLink) return;
 
-      if (window.innerWidth >= 1024) {
-        const activeTop = activeLinkRect.top - containerRect.top + container.scrollTop;
-        const safeTop = Math.max(
-          0,
-          Math.min(container.scrollHeight - container.clientHeight, activeTop - (container.clientHeight - activeLinkRect.height) / 2)
-        );
-        container.scrollTo({ top: safeTop, behavior: "auto" });
-        return;
-      }
-
       const containerRect = container.getBoundingClientRect();
       const activeLinkRect = activeLink.getBoundingClientRect();
-      const centeredLeft = container.scrollLeft
-        + activeLinkRect.left
-        - containerRect.left
-        - (container.clientWidth - activeLinkRect.width) / 2;
-      const safeLeft = Math.max(0, Math.min(container.scrollWidth - container.clientWidth, centeredLeft));
-
-      if (Math.abs(container.scrollLeft - safeLeft) < 1) return;
-
-      container.scrollTo({
-        left: safeLeft,
-        behavior: "auto",
-      });
+      const activeTop = activeLinkRect.top - containerRect.top + container.scrollTop;
+      const safeTop = Math.max(
+        0,
+        Math.min(container.scrollHeight - container.clientHeight, activeTop - (container.clientHeight - activeLinkRect.height) / 2)
+      );
+      container.scrollTo({ top: safeTop, behavior: "auto" });
     };
 
     const frameId = requestAnimationFrame(centerActiveLink);
@@ -152,29 +136,29 @@ const Navbar = () => {
       initial={reduceMotion ? false : { x: -40, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 lg:inset-y-0 lg:left-3 lg:right-auto lg:flex lg:w-[4.25rem] lg:items-center lg:px-0 lg:py-3"
+      className="fixed inset-y-0 left-2 z-50 flex w-[3.75rem] items-center py-3 lg:left-3 lg:w-[4.25rem]"
     >
       <nav
         aria-label="Primary navigation"
         className={cn(
-          "material-app-bar material-sidebar mx-auto flex flex-nowrap items-center gap-2 px-3 py-2 transition-all duration-300",
+          "material-app-bar material-sidebar mx-auto flex flex-col items-center gap-1 px-1.5 py-2 transition-all duration-300",
           scrolled
             ? "material-app-bar--raised material-app-bar--scrolled"
             : "material-app-bar--resting"
         )}
       >
         <div ref={navScrollRef} className="material-nav-scroll min-w-0 flex-1">
-          <ul className="flex w-max min-w-full items-center justify-center gap-2 lg:w-full lg:flex-col lg:gap-1">
+          <ul className="flex w-full flex-col items-center justify-center gap-1">
             {links.map((l) => {
               const isActive = active === l.href;
               return (
-                <li key={l.href} className="relative lg:w-full">
+                <li key={l.href} className="relative w-full">
                   <a
                     ref={isActive ? activeLinkRef : undefined}
                     href={l.href}
                     onClick={() => holdActive(l.href)}
                     className={cn(
-                      "material-nav-link relative inline-flex min-h-12 items-center whitespace-nowrap rounded-2xl px-3 text-sm font-medium lg:w-full lg:justify-center lg:px-1 lg:py-2",
+                      "material-nav-link relative inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-xl px-1 py-2 text-sm font-medium",
                       isActive ? "material-nav-link--active" : "text-muted-foreground"
                     )}
                     aria-current={isActive ? "location" : undefined}
