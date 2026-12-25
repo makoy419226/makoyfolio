@@ -398,7 +398,7 @@
   .material-sidebar {
     max-width: 100%;
     height: auto;
-    max-height: calc(100svh - 3rem);
+    max-height: none;
     border-radius: 1.25rem;
     padding: 0.45rem;
     background: hsl(var(--surface) / 0.72);
@@ -409,14 +409,14 @@
   }
 
   .sidebar-link-label {
-    display: none;
+    display: inline;
   }
 
   .material-sidebar .material-nav-scroll {
     width: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
   }
 
   .material-sidebar .material-nav-link {
@@ -429,6 +429,16 @@
   }
 
   @media (min-width: 1024px) {
+    .material-sidebar {
+      max-height: calc(100svh - 3rem);
+    }
+
+    .material-sidebar .material-nav-scroll {
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+    }
+
     .sidebar-link-label {
       position: absolute;
       left: calc(100% + 0.55rem);
@@ -444,6 +454,7 @@
       font-weight: 700;
       box-shadow: var(--shadow-md);
       pointer-events: none;
+      display: none;
     }
 
     .material-sidebar .material-nav-link:hover .sidebar-link-label,
@@ -495,15 +506,14 @@
 
   @media (max-width: 1023px) {
     .material-app-bar--scrolled {
-      max-width: 100%;
-      border-radius: 1.25rem;
-      padding: 0.45rem;
-      gap: 0.25rem;
+      border-radius: 1.5rem;
+      padding: 0.35rem 0.65rem;
+      gap: 0.35rem;
     }
 
     .material-sidebar.material-app-bar--scrolled .material-nav-link {
-      min-height: 2.75rem;
-      padding-inline: 0.25rem;
+      min-height: 2.6rem;
+      padding-inline: 0.75rem;
     }
   }
 
